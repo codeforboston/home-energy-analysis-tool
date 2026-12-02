@@ -105,6 +105,7 @@ export function AnalysisHeader({
 	const value = summaryOutputs?.standard_deviation_of_heat_loss_rate * 100
 
 	// Determine the text color based on the value
+	// This red is very close to the error message red (`text-red-600`). Do we want them to be the same?
 	const textColor = value <= 10 ? 'text-green-400' : 'text-red-500'
 
 	return (
