@@ -13,6 +13,7 @@ import { Input } from '#/app/components/ui/input.tsx'
 import { Label } from '#/app/components/ui/label.tsx'
 import { executeLookupDesignTempToDisplay } from '#app/utils/rules-engine.ts'
 import { StateDropdown } from './StateDropdown.tsx'
+import { ErrorList } from '#app/components/forms.tsx'
 
 type HomeInformationProps = {
 	fields: any
@@ -181,7 +182,11 @@ export function HomeInformation(props: HomeInformationProps) {
 								}
 								aria-describedby={props.fields.street_address.errorId}
 							/>
-							{geoError && <div className="mt-2 text-red-600">{geoError}</div>}
+							<FieldErrors
+								id="home-address-geo-error"
+								errors={[geoError]}
+								collapseWhenEmpty
+							/>
 							<FieldErrors
 								id={props.fields.street_address.errorId}
 								errors={props.fields.street_address.errors}

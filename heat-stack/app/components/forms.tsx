@@ -26,13 +26,15 @@ export function ErrorList({
 	const errorsToRender = errors?.filter(Boolean)
 	if (!errorsToRender?.length) return null
 	return (
-		<ul id={id} className="flex flex-col gap-1">
-			{errorsToRender.map((e) => (
-				<li key={e} className="text-[10px] text-foreground-destructive">
-					{e}
-				</li>
-			))}
-		</ul>
+		<div className="mt-2">
+			<ul id={id} className="flex flex-col gap-1">
+				{errorsToRender.map((e) => (
+					<li key={e} className="text-red-600 text-sm text-foreground-destructive">
+						{e}
+					</li>
+				))}
+			</ul>
+		</div>
 	)
 }
 
@@ -142,9 +144,7 @@ export function FieldErrors({
 }) {
 	if (collapseWhenEmpty && !errors?.filter(Boolean).length) return null
 	return (
-		<div className="min-h-[32px] px-4 pb-3 pt-1">
-			<ErrorList id={id} errors={errors} />
-		</div>
+		<ErrorList id={id} errors={errors} />
 	)
 }
 
