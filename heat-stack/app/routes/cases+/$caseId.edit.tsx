@@ -185,16 +185,19 @@ export async function action({ request, params }: Route.ActionArgs) {
 	const submission = parseWithZod(formData, { schema: SaveOnlySchema })
 
 	if (submission.status !== 'success') {
-		return {
-			submitResult: submission.reply(),
-			parsedAndValidatedFormSchema: undefined,
-			data: undefined,
-			gasBillData: undefined,
-			convertedDatesTIWD: undefined,
-			state_id: undefined,
-			county_id: undefined,
-			caseInfo: undefined,
-		}
+		return data(
+			{
+				submitResult: submission.reply(),
+				parsedAndValidatedFormSchema: undefined,
+				data: undefined,
+				gasBillData: undefined,
+				convertedDatesTIWD: undefined,
+				state_id: undefined,
+				county_id: undefined,
+				caseInfo: undefined,
+			},
+			{ status: submission.status === 'error' ? 400 : 200 },
+		)
 	}
 
 	// Parse billing records from form data if present
