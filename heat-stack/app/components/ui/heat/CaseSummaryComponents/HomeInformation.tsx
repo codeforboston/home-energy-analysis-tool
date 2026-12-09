@@ -181,7 +181,6 @@ export function HomeInformation(props: HomeInformationProps) {
 								}
 								aria-describedby={props.fields.street_address.errorId}
 							/>
-							{geoError && <div className="mt-2 text-red-600">{geoError}</div>}
 							<FieldErrors
 								id={props.fields.street_address.errorId}
 								errors={props.fields.street_address.errors}
@@ -230,6 +229,11 @@ export function HomeInformation(props: HomeInformationProps) {
 						</div>
 					</div>
 				</div>
+				<FieldErrors
+					id="home-address-geo-error"
+					errors={[geoError]}
+					collapseWhenEmpty
+				/>
 			</div>
 			<fieldset className="mt-[25px]">
 				<SubsectionTitle as="legend">
