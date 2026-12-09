@@ -15,12 +15,7 @@ import { SubsectionTitle } from '#app/components/forms.tsx'
 import { type SummaryOutputSchema } from '../../../../../../types/types.ts'
 import { DESIGN_SET_POINT } from '../../../../../global_constants.ts'
 import { COLOR_GREY_LIGHT, COLOR_ORANGE, COLOR_BLUE } from '../constants.ts'
-import { HeatLoadGrid } from '../HeatLoadGrid.tsx'
 import { buildHeatLoadGraphData } from '../utility/build-heat-load-graph-data.ts'
-import {
-	calculateAvgHeatLoad,
-	calculateMaxHeatLoad,
-} from '../utility/heat-load-calculations.ts'
 import { CustomLegend } from './HeatLoadGraphLegend.tsx'
 import { HeatLoadGraphToolTip } from './HeatLoadGraphToolTip.tsx'
 import { DiamondShape, SquareShape } from './HeatLoadScatterShapes.tsx'
@@ -47,8 +42,7 @@ export function HeatLoad({
 }: HeatLoadProps): React.ReactElement {
 	const maxTemperature = DESIGN_SET_POINT + 2 // end the X axis at the DESIGN_SET_POINT plus 2f for visual clarity
 
-	const { design_temperature, whole_home_heat_loss_rate } =
-		heatLoadSummaryOutput
+	const { design_temperature } = heatLoadSummaryOutput
 	const minTemperature = roundDownToNearestTen(design_temperature - 10) // Start temperature rounded down from design temperature for visual clarity
 
 	/**
@@ -186,22 +180,6 @@ export function HeatLoad({
 				</ResponsiveContainer>
 				<CustomLegend />
 			</div>
-
-			{heatLoadSummaryOutput && (
-				<HeatLoadGrid
-					setPoint={DESIGN_SET_POINT}
-					averageHeatLoad={calculateAvgHeatLoad(
-						heatLoadSummaryOutput,
-						design_temperature,
-						DESIGN_SET_POINT,
-					)}
-					maxHeatLoad={calculateMaxHeatLoad(
-						whole_home_heat_loss_rate,
-						design_temperature,
-						DESIGN_SET_POINT,
-					)}
-				/>
-			)}
 		</div>
 	)
 }

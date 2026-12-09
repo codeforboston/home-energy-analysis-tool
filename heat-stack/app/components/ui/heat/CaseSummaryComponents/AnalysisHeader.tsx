@@ -1,6 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { SectionDivider, SectionTitle } from '#/app/components/forms.tsx'
+import { DESIGN_SET_POINT } from '#/app/global_constants.ts'
 import { type UsageDataSchema } from '#/types/types.ts'
+import {
+	calculateAvgHeatLoad,
+	calculateMaxHeatLoad,
+} from './utility/heat-load-calculations.ts'
 
 interface AnalysisHeaderProps {
 	usageData: UsageDataSchema
@@ -107,6 +112,21 @@ export function AnalysisHeader({
 	// Determine the text color based on the value
 	const textColor = value <= 10 ? 'text-green-400' : 'text-red-500'
 
+	const averageHeatLoad =
+		summaryOutputs &&
+		calculateAvgHeatLoad(
+			summaryOutputs,
+			summaryOutputs.design_temperature,
+			DESIGN_SET_POINT,
+		)
+	const maximumHeatLoad =
+		summaryOutputs &&
+		calculateMaxHeatLoad(
+			summaryOutputs.whole_home_heat_loss_rate,
+			summaryOutputs.design_temperature,
+			DESIGN_SET_POINT,
+		)
+
 	return (
 		<div className="section-title" ref={targetRef}>
 			<SectionDivider />
@@ -114,7 +134,7 @@ export function AnalysisHeader({
 			<div
 				data-pw="analysis-header"
 				data-testid="analysis-header"
-				className="grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-4 gap-y-5 pb-5 md:grid-cols-3 md:grid-rows-2"
+				className="grid grid-flow-col grid-cols-2 grid-rows-5 gap-x-4 gap-y-5 pb-5 md:grid-cols-3 md:grid-rows-3"
 			>
 				<div className="text-sm text-slate-500">
 					Average Indoor Temperature
@@ -127,6 +147,10 @@ export function AnalysisHeader({
 					<div className="text-xl font-bold">
 						{summaryOutputs?.estimated_balance_point} °F
 					</div>
+				</div>
+				<div className="text-sm text-slate-500">
+					Set Point
+					<div className="text-xl font-bold">{DESIGN_SET_POINT} °F</div>
 				</div>
 				<div className="text-sm text-slate-500">
 					Number of Periods Included
@@ -142,6 +166,12 @@ export function AnalysisHeader({
 					</div>
 				</div>
 				<div className="text-sm text-slate-500">
+					Average Heat Load
+					<div className="text-xl font-bold">
+						{averageHeatLoad?.toLocaleString() ?? '-'} BTU/h
+					</div>
+				</div>
+				<div className="text-sm text-slate-500">
 					Standard Deviation of UA
 					<div className={`text-xl font-bold ${textColor}`}>
 						{/* Rounding to two decimal places */}
@@ -153,6 +183,12 @@ export function AnalysisHeader({
 					<div className="text-xl font-bold">
 						{/* Rounding to zero decimal places */}
 						{summaryOutputs?.whole_home_heat_loss_rate?.toFixed(0)} BTU/h-°F
+					</div>
+				</div>
+				<div className="text-sm text-slate-500">
+					Max Heat Load
+					<div className="text-xl font-bold">
+						{maximumHeatLoad?.toLocaleString() ?? '-'} BTU/h
 					</div>
 				</div>
 			</div>
