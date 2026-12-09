@@ -231,6 +231,48 @@ export function HomeInformation(props: HomeInformationProps) {
 					</div>
 				</div>
 			</div>
+			<div className="mt-[25px]">
+				<div className={nameAndAddressColumns}>
+					<div>
+						<LabelWithHelp
+							htmlFor="living_area"
+							help={{ keyName: 'living_area.help' }}
+						>
+							Living Area (sf)
+						</LabelWithHelp>
+						<NumericFormat
+							id="living_area"
+							placeholder="Enter a number 0-10000"
+							value={livingAreaStringDisplayed}
+							className="mt-2 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-base file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid]:border-input-invalid md:text-sm md:file:text-sm"
+							onChange={handleLivingAreaChange}
+							thousandSeparator={true}
+							valueIsNumericString={true}
+							allowNegative={false}
+							decimalScale={0}
+							fixedDecimalScale={true}
+						/>
+
+						<Input
+							type="hidden"
+							name={props.fields.living_area.name}
+							value={livingAreaNumberHidden}
+						/>
+
+						<FieldErrors
+							id={props.fields.living_area.errorId}
+							errors={props.fields.living_area.errors}
+							collapseWhenEmpty
+						/>
+
+						<span className="mt-2 text-sm text-slate-500">
+							<span className="my-8">
+								The home's above-grade, conditioned space
+							</span>
+						</span>
+					</div>
+				</div>
+			</div>
 			<fieldset className="mt-[25px]">
 				<SubsectionTitle as="legend">
 					Heating Design Temperature
@@ -276,45 +318,6 @@ export function HomeInformation(props: HomeInformationProps) {
 					</div>
 				</div>
 			</fieldset>
-			<div className="mt-[25px]">
-				<SubsectionTitle
-					as="label"
-					htmlFor="living_area"
-					help={{ keyName: 'living_area.help' }}
-				>
-					Living Area (sf)
-				</SubsectionTitle>
-				<NumericFormat
-					id="living_area"
-					placeholder="Enter a number 0-10000"
-					value={livingAreaStringDisplayed}
-					className="mt-[5px] flex h-10 rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-base file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid]:border-input-invalid md:text-sm md:file:text-sm"
-					onChange={handleLivingAreaChange}
-					thousandSeparator={true}
-					valueIsNumericString={true}
-					allowNegative={false}
-					decimalScale={0}
-					fixedDecimalScale={true}
-				/>
-
-				<Input
-					type="hidden"
-					name={props.fields.living_area.name}
-					value={livingAreaNumberHidden}
-				/>
-
-				<FieldErrors
-					id={props.fields.living_area.errorId}
-					errors={props.fields.living_area.errors}
-					collapseWhenEmpty
-				/>
-
-				<span className="mt-2 text-sm text-slate-500">
-					<span className="my-8">
-						The home's above-grade, conditioned space
-					</span>
-				</span>
-			</div>
 		</fieldset>
 	)
 }
