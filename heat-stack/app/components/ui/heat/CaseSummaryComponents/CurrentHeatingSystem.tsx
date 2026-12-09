@@ -106,6 +106,7 @@ export function CurrentHeatingSystem(props: CurrentHeatingSystemProps) {
 						<Input
 							id="heating_system_efficiency_display"
 							// Don't include a name to prevent it from being submitted
+							name="heating_system_efficiency_percentage"
 							placeholder="Enter a percentage (60-100)"
 							type="number"
 							value={percentageValueDisplayed}
