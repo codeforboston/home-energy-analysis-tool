@@ -29,7 +29,10 @@ export function ErrorList({
 		<div className="mt-2">
 			<ul id={id} className="flex flex-col gap-1">
 				{errorsToRender.map((e) => (
-					<li key={e} className="text-red-600 text-sm text-foreground-destructive">
+					<li
+						key={e}
+						className="text-sm text-foreground-destructive text-red-600"
+					>
 						{e}
 					</li>
 				))}
@@ -143,9 +146,7 @@ export function FieldErrors({
 	collapseWhenEmpty?: boolean
 }) {
 	if (collapseWhenEmpty && !errors?.filter(Boolean).length) return null
-	return (
-		<ErrorList id={id} errors={errors} />
-	)
+	return <ErrorList id={id} errors={errors} />
 }
 
 export function Field({
