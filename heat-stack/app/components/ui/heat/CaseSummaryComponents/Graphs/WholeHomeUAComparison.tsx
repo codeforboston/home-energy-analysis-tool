@@ -12,7 +12,13 @@ import {
 } from 'recharts'
 import { type SummaryOutputSchema } from '#/types/types'
 import { SubsectionTitle } from '#app/components/forms.tsx'
-import { COLOR_BLUE, COLOR_GREY_LIGHT, COLOR_ORANGE } from '../constants'
+import {
+	COLOR_BLUE,
+	COLOR_GREY_LIGHT,
+	COLOR_ORANGE,
+	COLOR_TREND_LINE,
+	TREND_LINE_STROKE_WIDTH,
+} from '../constants'
 import { defaultComparisonData, defaultLineData } from './home-comparison-data'
 import { SharedCustomTooltip } from './SharedCustomToolTip'
 import { WholeHomeUAComparisonLegend } from './WholeHomeUAComparisonLegend'
@@ -184,6 +190,8 @@ export function WholeHomeUAComparison({
 							dot={false}
 							activeDot={false}
 							legendType="none"
+							stroke={COLOR_TREND_LINE}
+							strokeWidth={TREND_LINE_STROKE_WIDTH}
 						/>
 					</ComposedChart>
 				</ResponsiveContainer>
