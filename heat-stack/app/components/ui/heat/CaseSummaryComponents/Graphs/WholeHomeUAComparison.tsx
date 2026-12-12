@@ -12,7 +12,7 @@ import {
 } from 'recharts'
 import { type SummaryOutputSchema } from '#/types/types'
 import { SubsectionTitle } from '#app/components/forms.tsx'
-import { COLOR_BLUE, COLOR_GREY_LIGHT, COLOR_ORANGE } from '../constants'
+import { COLOR_BLUE, COLOR_GREY, COLOR_GREY_LIGHT, COLOR_ORANGE } from '../constants'
 import { defaultComparisonData, defaultLineData } from './home-comparison-data'
 import { SharedCustomTooltip } from './SharedCustomToolTip'
 import { WholeHomeUAComparisonLegend } from './WholeHomeUAComparisonLegend'
@@ -180,7 +180,7 @@ export function WholeHomeUAComparison({
 						{/* Line chart for the comparison homes data */}
 						<Line
 							data={data.lineData}
-							dataKey="yLine"
+							dataKey="yLine" 							stroke={COLOR_GREY} 							strokeWidth={2}
 							dot={false}
 							activeDot={false}
 							legendType="none"

@@ -1,4 +1,4 @@
-import { COLOR_ORANGE, COLOR_BLUE } from '../constants.ts'
+import { COLOR_ORANGE, COLOR_BLUE, COLOR_GREY } from '../constants.ts'
 
 export const WholeHomeUAComparisonLegend = () => {
 	const legendItems = [
@@ -9,7 +9,7 @@ export const WholeHomeUAComparisonLegend = () => {
 			isThisHome: true,
 		},
 		{ name: 'Comparison Homes', color: COLOR_BLUE, type: 'circle' },
-		{ name: 'Trend Line', color: '#333', type: 'line' },
+		{ name: 'Trend Line', color: COLOR_GREY, type: 'line' },
 	]
 
 	return (
