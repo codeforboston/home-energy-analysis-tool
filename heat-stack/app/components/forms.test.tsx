@@ -184,7 +184,12 @@ describe('Field', () => {
 			input.compareDocumentPosition(descriptionEl) &
 				Node.DOCUMENT_POSITION_FOLLOWING,
 		).toBeTruthy()
-		expect(input).toHaveAccessibleDescription(description)
+		// The error region is in aria-describedby from the first render, empty
+		// and waiting, so the description is no longer the whole of the
+		// accessible description: it is the part of it that has words.
+		expect(input).toHaveAccessibleDescription(
+			expect.stringContaining(description),
+		)
 	})
 
 	it('keeps a caller-supplied aria-describedby alongside the description', () => {
