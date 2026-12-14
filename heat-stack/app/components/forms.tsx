@@ -140,10 +140,17 @@ export function FieldErrors({
 	errors?: ListOfErrors
 	collapseWhenEmpty?: boolean
 }) {
-	if (collapseWhenEmpty && !errors?.filter(Boolean).length) return null
+	// The container stays in the document whether or not there are errors: a
+	// live region that arrives with its own message is not announced. What
+	// collapseWhenEmpty drops is the reserved slot, not the node.
+	const collapsed = collapseWhenEmpty && !errors?.filter(Boolean).length
 	return (
-		<div className="min-h-[32px] px-4 pb-3 pt-1">
-			<ErrorList id={id} errors={errors} />
+		<div
+			id={id}
+			aria-live="polite"
+			className={collapsed ? undefined : 'min-h-[32px] px-4 pb-3 pt-1'}
+		>
+			<ErrorList errors={errors} />
 		</div>
 	)
 }
@@ -167,8 +174,9 @@ export function Field({
 }) {
 	const fallbackId = useId()
 	const id = inputProps.id ?? fallbackId
-	const errorId = errors?.length ? `${id}-error` : undefined
+	const errorId = `${id}-error`
 	const descriptionId = description ? `${id}-description` : undefined
+	const invalid = errors?.filter(Boolean).length ? true : undefined
 	const ariaDescribedBy =
 		[inputProps['aria-describedby'] ?? errorId, descriptionId]
 			.filter(Boolean)
@@ -178,7 +186,7 @@ export function Field({
 			<LabelWithHelp htmlFor={id} {...labelProps} help={help} />
 			<Input
 				id={id}
-				aria-invalid={errorId ? true : undefined}
+				aria-invalid={invalid}
 				{...inputProps}
 				aria-describedby={ariaDescribedBy}
 			/>
@@ -209,7 +217,8 @@ export function OTPField({
 }) {
 	const fallbackId = useId()
 	const id = inputProps.id ?? fallbackId
-	const errorId = errors?.length ? `${id}-error` : undefined
+	const errorId = `${id}-error`
+	const invalid = errors?.filter(Boolean).length ? true : undefined
 	return (
 		<div className={className}>
 			<Label htmlFor={id} {...labelProps} />
@@ -217,7 +226,7 @@ export function OTPField({
 				pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
 				maxLength={6}
 				id={id}
-				aria-invalid={errorId ? true : undefined}
+				aria-invalid={invalid}
 				aria-describedby={errorId}
 				{...inputProps}
 			>
@@ -251,13 +260,14 @@ export function TextareaField({
 }) {
 	const fallbackId = useId()
 	const id = textareaProps.id ?? textareaProps.name ?? fallbackId
-	const errorId = errors?.length ? `${id}-error` : undefined
+	const errorId = `${id}-error`
+	const invalid = errors?.filter(Boolean).length ? true : undefined
 	return (
 		<div className={className}>
 			<Label htmlFor={id} {...labelProps} />
 			<Textarea
 				id={id}
-				aria-invalid={errorId ? true : undefined}
+				aria-invalid={invalid}
 				aria-describedby={errorId}
 				{...textareaProps}
 			/>
@@ -291,7 +301,8 @@ export function CheckboxField({
 		initialValue: defaultChecked ? checkedValue : undefined,
 	})
 	const id = buttonProps.id ?? fallbackId
-	const errorId = errors?.length ? `${id}-error` : undefined
+	const errorId = `${id}-error`
+	const invalid = errors?.filter(Boolean).length ? true : undefined
 
 	return (
 		<div className={className}>
@@ -299,7 +310,7 @@ export function CheckboxField({
 				<Checkbox
 					{...checkboxProps}
 					id={id}
-					aria-invalid={errorId ? true : undefined}
+					aria-invalid={invalid}
 					aria-describedby={errorId}
 					checked={input.value === checkedValue}
 					onCheckedChange={(state) => {
@@ -322,9 +333,7 @@ export function CheckboxField({
 					className="self-center text-body-xs text-muted-foreground"
 				/>
 			</div>
-			<div className="px-4 pb-3 pt-1">
-				{errorId ? <ErrorList id={errorId} errors={errors} /> : null}
-			</div>
+			<FieldErrors id={errorId} errors={errors} />
 		</div>
 	)
 }

@@ -127,22 +127,29 @@ describe('LabelWithHelp', () => {
 })
 
 describe('FieldErrors', () => {
-	it('reserves the error slot by default when there are no errors', () => {
-		const { container } = render(<FieldErrors errors={[]} />)
-		expect(container.firstElementChild).toBeEmptyDOMElement()
+	it('keeps an empty error container in the document so its live region can announce', () => {
+		const { container } = render(<FieldErrors id="x-error" errors={[]} />)
+		const region = container.firstElementChild as HTMLElement
+		expect(region).toBeEmptyDOMElement()
+		expect(region).toHaveAttribute('id', 'x-error')
+		expect(region).toHaveAttribute('aria-live', 'polite')
 	})
 
-	it('renders nothing when collapseWhenEmpty is set and there are no errors', () => {
+	it('drops the reserved slot, not the live region, when collapseWhenEmpty is set', () => {
 		const { container } = render(
-			<FieldErrors errors={[null, undefined]} collapseWhenEmpty />,
+			<FieldErrors id="x-error" errors={[null, undefined]} collapseWhenEmpty />,
 		)
-		expect(container).toBeEmptyDOMElement()
+		const region = container.firstElementChild as HTMLElement
+		expect(region).toBeEmptyDOMElement()
+		expect(region).toHaveAttribute('aria-live', 'polite')
+		expect(region.getAttribute('class')).toBeNull()
 	})
 
-	it('renders the errors under the given id when collapseWhenEmpty is set', () => {
-		render(<FieldErrors id="x-error" errors={['Required']} collapseWhenEmpty />)
-		expect(screen.getByRole('list').id).toBe('x-error')
-		expect(screen.getByText('Required')).toBeInTheDocument()
+	it('renders the errors inside the live region', () => {
+		render(<FieldErrors id="x-error" errors={['Required']} />)
+		const region = document.getElementById('x-error')!
+		expect(region).toHaveAttribute('aria-live', 'polite')
+		expect(within(region).getByText('Required')).toBeInTheDocument()
 	})
 })
 
@@ -177,7 +184,12 @@ describe('Field', () => {
 			input.compareDocumentPosition(descriptionEl) &
 				Node.DOCUMENT_POSITION_FOLLOWING,
 		).toBeTruthy()
-		expect(input).toHaveAccessibleDescription(description)
+		// The error region is in aria-describedby from the first render, empty
+		// and waiting, so the description is no longer the whole of the
+		// accessible description: it is the part of it that has words.
+		expect(input).toHaveAccessibleDescription(
+			expect.stringContaining(description),
+		)
 	})
 
 	it('keeps a caller-supplied aria-describedby alongside the description', () => {
@@ -213,21 +225,27 @@ describe('Field', () => {
 		)
 	})
 
-	it('omits the help button, description, and aria-describedby when not passed', () => {
+	it('omits the help button and the description when not passed, and still names the error region', () => {
 		render(<Field labelProps={{ children: 'Name' }} inputProps={{}} />)
 		expect(screen.queryByRole('button')).toBeNull()
-		expect(screen.getByLabelText('Name')).not.toHaveAttribute(
-			'aria-describedby',
+		const describedBy = screen
+			.getByLabelText('Name')
+			.getAttribute('aria-describedby')
+		expect(describedBy).toBeTruthy()
+		expect(document.getElementById(describedBy!)).toHaveAttribute(
+			'aria-live',
+			'polite',
 		)
 	})
 
-	it('reserves the error slot by default and drops it with collapseEmptyErrors', () => {
+	it('keeps the error region in the document and collapses only its slot', () => {
 		const { container, rerender } = render(
 			<Field labelProps={{ children: 'Name' }} inputProps={{}} />,
 		)
 		const wrapper = container.firstElementChild!
 		expect(wrapper.lastElementChild?.tagName).toBe('DIV')
 		expect(wrapper.lastElementChild).toBeEmptyDOMElement()
+		expect(wrapper.lastElementChild).toHaveAttribute('aria-live', 'polite')
 
 		rerender(
 			<Field
@@ -236,6 +254,11 @@ describe('Field', () => {
 				collapseEmptyErrors
 			/>,
 		)
-		expect(wrapper.lastElementChild?.tagName).toBe('INPUT')
+		expect(wrapper.lastElementChild?.tagName).toBe('DIV')
+		expect(wrapper.lastElementChild).toBeEmptyDOMElement()
+		expect(wrapper.lastElementChild).toHaveAttribute('aria-live', 'polite')
+		expect(
+			(wrapper.lastElementChild as HTMLElement).getAttribute('class'),
+		).toBeNull()
 	})
 })
