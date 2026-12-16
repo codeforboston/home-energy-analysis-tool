@@ -181,9 +181,7 @@ export default function TwoFactorRoute({
 							/>
 						</div>
 
-						<div className="min-h-[32px] px-4 pb-3 pt-1">
-							<ErrorList id={form.errorId} errors={form.errors} />
-						</div>
+						<ErrorList id={form.errorId} errors={form.errors} />
 
 						<div className="flex justify-between gap-4">
 							<StatusButton

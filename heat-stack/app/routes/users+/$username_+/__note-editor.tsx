@@ -74,6 +74,7 @@ export function NoteEditor({
 	})
 	const imageList = fields.images.getFieldList()
 
+	// Every other field's errors that we use collapse when they're absent. I believe the TextareaField's doesn't
 	return (
 		<div className="absolute inset-0">
 			<FormProvider context={form.context}>
@@ -248,9 +249,7 @@ function ImageChooser({
 							/>
 						</label>
 					</div>
-					<div className="min-h-[32px] px-4 pb-3 pt-1">
-						<ErrorList id={fields.file.errorId} errors={fields.file.errors} />
-					</div>
+					<ErrorList id={fields.file.errorId} errors={fields.file.errors} />
 				</div>
 				<div className="flex-1">
 					<Label htmlFor={fields.altText.id}>Alt Text</Label>
@@ -258,17 +257,13 @@ function ImageChooser({
 						onChange={(e) => setAltText(e.currentTarget.value)}
 						{...getTextareaProps(fields.altText)}
 					/>
-					<div className="min-h-[32px] px-4 pb-3 pt-1">
-						<ErrorList
-							id={fields.altText.errorId}
-							errors={fields.altText.errors}
-						/>
-					</div>
+					<ErrorList
+						id={fields.altText.errorId}
+						errors={fields.altText.errors}
+					/>
 				</div>
 			</div>
-			<div className="min-h-[32px] px-4 pb-3 pt-1">
-				<ErrorList id={meta.errorId} errors={meta.errors} />
-			</div>
+			<ErrorList id={meta.errorId} errors={meta.errors} />
 		</fieldset>
 	)
 }

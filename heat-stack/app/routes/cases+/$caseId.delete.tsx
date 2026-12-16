@@ -45,6 +45,7 @@ export async function action({ request, params }: Route.ActionArgs) {
 }
 
 export default function DeleteCase() {
+	// The red in here is very similar to the error message red (`text-red-600`). Do we want them to be the same?
 	return (
 		<div className="flex min-h-[70vh] items-center justify-center px-4">
 			<div className="w-full max-w-md rounded-lg border border-red-200 bg-white p-8 shadow-lg">
