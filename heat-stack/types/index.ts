@@ -58,23 +58,9 @@ export const HomeSchema = z.object({
 		.number()
 		.min(0.6, { message: 'Efficiency must be at least 60%' })
 		.max(1, { message: 'Efficiency cannot exceed 100%' }),
-	thermostat_set_point: z.number(),
-	setback_temperature: z
-		.union([z.number(), z.string()])
-		.optional()
-		.transform((val) => {
-			if (val === '' || val === undefined || val === null) return undefined
-			const num = Number(val)
-			return isNaN(num) ? undefined : num
-		}),
-	setback_hours_per_day: z
-		.union([z.number(), z.string()])
-		.optional()
-		.transform((val) => {
-			if (val === '' || val === undefined || val === null) return undefined
-			const num = Number(val)
-			return isNaN(num) ? undefined : num
-		}),
+	thermostat_set_point: z.number().min(50).max(80),
+	setback_temperature: z.number().min(50).max(80).optional(),
+	setback_hours_per_day: z.number().min(0).max(12).optional(),
 	numberOfOccupants: z.number(),
 	estimatedWaterHeatingEfficiency: z.number(),
 	standByLosses: z.number(),

@@ -144,7 +144,7 @@ export function CurrentHeatingSystem(props: CurrentHeatingSystemProps) {
 								}}
 								collapseEmptyErrors
 								errors={props.fields.thermostat_set_point.errors}
-								description="Usual thermostat setting for heating"
+								description="Usual thermostat setting for heating (50-80)"
 							/>
 						</div>
 
@@ -160,7 +160,7 @@ export function CurrentHeatingSystem(props: CurrentHeatingSystemProps) {
 								}}
 								collapseEmptyErrors
 								errors={props.fields.setback_temperature.errors}
-								description="Enter if thermostat is programmed to a lower or higher temperature during work or sleep hours"
+								description="Enter if thermostat is programmed to a lower or higher temperature during work or sleep hours (50-80)"
 							/>
 						</div>
 
@@ -176,7 +176,7 @@ export function CurrentHeatingSystem(props: CurrentHeatingSystemProps) {
 								}}
 								collapseEmptyErrors
 								errors={props.fields.setback_hours_per_day.errors}
-								description="Average hours per day that a lower or higher temperature setting is in effect"
+								description="Average hours per day that a lower or higher temperature setting is in effect (0-12)"
 							/>
 						</div>
 					</div>
