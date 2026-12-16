@@ -19,8 +19,8 @@ import {
 	COLOR_TREND_LINE,
 	TREND_LINE_STROKE_WIDTH,
 } from '../constants'
-import { defaultComparisonData, defaultLineData } from './home-comparison-data'
 import { calculateRSquared } from '../utility/trend-line-stats'
+import { defaultComparisonData, defaultLineData } from './home-comparison-data'
 import { SharedCustomTooltip } from './SharedCustomToolTip'
 import { WholeHomeUAComparisonLegend } from './WholeHomeUAComparisonLegend'
 
@@ -35,6 +35,8 @@ type DataPoint = {
 type ChartData = {
 	combinedData: DataPoint[]
 	lineData: DataPoint[]
+	slope: number // Trend line slope, in BTU/h-°F per sf.
+	rSquared: number // How well the trend line fits the comparison homes (0 to 1).
 }
 
 type ScatterShapeProps = {
@@ -109,22 +111,21 @@ export function WholeHomeUAComparison({
 			label: 'This Home',
 		}
 
-        const [p0, p1] = defaultLineData
-        const slope = (p1.yLine - p0.yLine) / (p1.x - p0.x) // 0.33 per sf
-        const intercept = p0.yLine-slope*p0.x
-        const rSquared = calculateRSquared(comparisonData,slope,intercept)
+		const [p0, p1] = defaultLineData
+		const slope = (p1.yLine - p0.yLine) / (p1.x - p0.x) // 0.33 per sf
+		const intercept = p0.yLine - slope * p0.x
+		const rSquared = calculateRSquared(comparisonData, slope, intercept)
 
 		return {
 			combinedData: [...comparisonDataWithLabel, thisHomeData],
 			lineData: defaultLineData,
-            slope,
-            rSquared
+			slope,
+			rSquared,
 		}
 	}, [comparisonData, whole_home_heat_loss_rate, livingArea])
 
-
-    const trendSlopeText = `${(data.slope * 100).toFixed(0)} BTU/h·°F per 100 sf`
-    const rSquaredText = `R² = ${data.rSquared.toFixed(2)}`
+	const trendSlopeText = `${(data.slope * 100).toFixed(0)} BTU/h·°F per 100 sf`
+	const rSquaredText = `R² = ${data.rSquared.toFixed(2)}`
 	return (
 		<div className="mt-8 rounded-lg border border-gray-200 pb-4 shadow-lg">
 			{/* Title and icon for the chart */}
@@ -137,11 +138,11 @@ export function WholeHomeUAComparison({
 
 			{/* Responsive container to ensure chart resizes */}
 			<div className="relative w-full md:h-[400px]">
-                <div className="mx-4 mb-2 text-sm text-gray-700  md:hidden">
-                    <div className="font-medium">Trend line:</div> 
-                    <div className="pl-4"> {trendSlopeText}</div>
-                    <div className="pl-4">{rSquaredText}</div>
-                </div>
+				<div className="mx-4 mb-2 text-sm text-gray-700 md:hidden">
+					<div className="font-medium">Trend line:</div>
+					<div className="pl-4"> {trendSlopeText}</div>
+					<div className="pl-4">{rSquaredText}</div>
+				</div>
 				<ResponsiveContainer width="100%" height={400}>
 					{/* Main composed chart component */}
 					<ComposedChart
@@ -208,15 +209,32 @@ export function WholeHomeUAComparison({
 							legendType="none"
 							stroke={COLOR_TREND_LINE}
 							strokeWidth={TREND_LINE_STROKE_WIDTH}
-                            label={({ x, y, index }: { x: number; y: number; index: number }) => {
-                                if (index !== data.lineData.length - 1) return null
-                                return (
-                                    <text x={x} y={y} textAnchor="start" fill={COLOR_TREND_LINE} fontSize={12} className="max-md:hidden">
-                                        <tspan x={x+5}>{trendSlopeText}</tspan>
-                                        <tspan x={x+5} dy="1.2em">{rSquaredText}</tspan>
-                                    </text>
-                                )
-                            }}
+							label={({
+								x,
+								y,
+								index,
+							}: {
+								x: number
+								y: number
+								index: number
+							}) => {
+								if (index !== data.lineData.length - 1) return <g />
+								return (
+									<text
+										x={x}
+										y={y}
+										textAnchor="start"
+										fill={COLOR_TREND_LINE}
+										fontSize={12}
+										className="max-md:hidden"
+									>
+										<tspan x={x + 5}>{trendSlopeText}</tspan>
+										<tspan x={x + 5} dy="1.2em">
+											{rSquaredText}
+										</tspan>
+									</text>
+								)
+							}}
 						/>
 					</ComposedChart>
 				</ResponsiveContainer>
