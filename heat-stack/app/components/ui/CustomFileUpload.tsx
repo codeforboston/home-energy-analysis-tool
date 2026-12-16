@@ -49,7 +49,7 @@ export function CustomFileUpload({ name }: { name: string }) {
 			<div className="mb-6 mt-1 text-sm text-gray-600">
 				The file must be a CSV.
 				<br />
-				<strong>Using National Grid?</strong> Follow{" "}
+				<strong>Using National Grid?</strong> Follow{' '}
 				<a
 					href="https://heatsmartalliance.org/wp-content/uploads/2026/05/How-to-Download-NatGrid-gas-data.pdf"
 					target="_blank"
@@ -57,8 +57,8 @@ export function CustomFileUpload({ name }: { name: string }) {
 					className="text-blue-600 underline hover:text-blue-800"
 				>
 					these instructions
-				</a>{" "}
-				to fill out the{" "}
+				</a>{' '}
+				to fill out the{' '}
 				<a
 					href="https://heatsmartalliance.org/download/gas-usage-template-start-and-end-dates-xlsx-for-heat/?wpdmdl=4738&masterkey=Oquu55SMvv5_7pwEuY1s-YBPQZEhgiBcrLJrmScvFZV7RAW1nOgCq5g97VJ4elz5v-4YMOGk2NcTYDBrLTj_pxl-4blqwCIVvE-HN1j7HTno"
 					className="text-blue-600 underline hover:text-blue-800"
