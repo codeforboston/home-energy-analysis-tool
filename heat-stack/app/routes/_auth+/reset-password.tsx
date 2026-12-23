@@ -116,7 +116,11 @@ export default function ResetPasswordPage({
 						errors={fields.confirmPassword.errors}
 					/>
 
-					<ErrorList errors={form.errors} id={form.errorId} />
+					<ErrorList
+						errors={form.errors}
+						id={form.errorId}
+						collapseWhenEmpty={true}
+					/>
 
 					<StatusButton
 						className="w-full"

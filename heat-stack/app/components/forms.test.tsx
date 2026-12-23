@@ -5,7 +5,7 @@ import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import {
 	Field,
-	FieldErrors,
+	ErrorList,
 	LabelWithHelp,
 	SectionTitle,
 	SubsectionTitle,
@@ -126,21 +126,23 @@ describe('LabelWithHelp', () => {
 	})
 })
 
-describe('FieldErrors', () => {
+describe('ErrorList', () => {
 	it('reserves the error slot by default when there are no errors', () => {
-		const { container } = render(<FieldErrors errors={[]} />)
+		const { container } = render(<ErrorList errors={[]} />)
 		expect(container.firstElementChild).toBeEmptyDOMElement()
 	})
 
 	it('renders nothing when collapseWhenEmpty is set and there are no errors', () => {
 		const { container } = render(
-			<FieldErrors errors={[null, undefined]} collapseWhenEmpty />,
+			<ErrorList errors={[null, undefined]} collapseWhenEmpty={true} />,
 		)
 		expect(container).toBeEmptyDOMElement()
 	})
 
 	it('renders the errors under the given id when collapseWhenEmpty is set', () => {
-		render(<FieldErrors id="x-error" errors={['Required']} collapseWhenEmpty />)
+		render(
+			<ErrorList id="x-error" errors={['Required']} collapseWhenEmpty={true} />,
+		)
 		expect(screen.getByRole('list').id).toBe('x-error')
 		expect(screen.getByText('Required')).toBeInTheDocument()
 	})

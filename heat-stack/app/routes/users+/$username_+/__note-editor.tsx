@@ -249,7 +249,11 @@ function ImageChooser({
 						</label>
 					</div>
 					<div className="min-h-[32px] px-4 pb-3 pt-1">
-						<ErrorList id={fields.file.errorId} errors={fields.file.errors} />
+						<ErrorList
+							id={fields.file.errorId}
+							errors={fields.file.errors}
+							collapseWhenEmpty={true}
+						/>
 					</div>
 				</div>
 				<div className="flex-1">
@@ -258,6 +262,7 @@ function ImageChooser({
 						onChange={(e) => setAltText(e.currentTarget.value)}
 						{...getTextareaProps(fields.altText)}
 					/>
+
 					<div className="min-h-[32px] px-4 pb-3 pt-1">
 						<ErrorList
 							id={fields.altText.errorId}

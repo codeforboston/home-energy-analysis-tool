@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 
 import {
 	Field,
-	FieldErrors,
+	ErrorList,
 	SectionDivider,
 	SectionTitle,
 	SubsectionTitle,
@@ -85,10 +85,10 @@ export function CurrentHeatingSystem(props: CurrentHeatingSystemProps) {
 							<Input type="hidden" name="fuel_type" value={fuelType} />
 						</div>
 					</div>
-					<FieldErrors
+					<ErrorList
 						id={props.fields.fuel_type.errorId}
 						errors={props.fields.fuel_type.errors}
-						collapseWhenEmpty
+						collapseWhenEmpty={true}
 					/>
 				</div>
 
@@ -121,10 +121,10 @@ export function CurrentHeatingSystem(props: CurrentHeatingSystemProps) {
 						<span className="mt-2 text-sm text-slate-500">
 							Enter efficiency as a percentage (60-100).
 						</span>
-						<FieldErrors
+						<ErrorList
 							id={props.fields.heating_system_efficiency.errorId}
 							errors={props.fields.heating_system_efficiency.errors}
-							collapseWhenEmpty
+							collapseWhenEmpty={true}
 						/>
 					</div>
 				</div>

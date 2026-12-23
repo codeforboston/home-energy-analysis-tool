@@ -107,7 +107,11 @@ export default function CreatePasswordRoute({
 				}}
 				errors={fields.confirmPassword.errors}
 			/>
-			<ErrorList id={form.errorId} errors={form.errors} />
+			<ErrorList
+				id={form.errorId}
+				errors={form.errors}
+				collapseWhenEmpty={true}
+			/>
 			<div className="grid w-full grid-cols-2 gap-6">
 				<Button variant="secondary" asChild>
 					<Link to="..">Cancel</Link>

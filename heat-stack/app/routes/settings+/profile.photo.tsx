@@ -149,7 +149,11 @@ export default function PhotoRoute({
 					className="h-52 w-52 rounded-full object-cover"
 					alt={loaderData.user?.name ?? loaderData.user?.username}
 				/>
-				<ErrorList errors={fields.photoFile.errors} id={fields.photoFile.id} />
+				<ErrorList
+					errors={fields.photoFile.errors}
+					id={fields.photoFile.id}
+					collapseWhenEmpty={true}
+				/>
 				<div className="flex gap-4">
 					{/*
 						We're doing some kinda odd things to make it so this works well
@@ -229,7 +233,7 @@ export default function PhotoRoute({
 						</StatusButton>
 					) : null}
 				</div>
-				<ErrorList errors={form.errors} />
+				<ErrorList errors={form.errors} collapseWhenEmpty={true} />
 			</Form>
 		</div>
 	)

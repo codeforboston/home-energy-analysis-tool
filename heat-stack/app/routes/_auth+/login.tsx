@@ -155,7 +155,11 @@ export default function LoginPage({ actionData }: Route.ComponentProps) {
 							<input
 								{...getInputProps(fields.redirectTo, { type: 'hidden' })}
 							/>
-							<ErrorList errors={form.errors} id={form.errorId} />
+							<ErrorList
+								errors={form.errors}
+								id={form.errorId}
+								collapseWhenEmpty={false}
+							/>
 
 							<div className="flex items-center justify-between gap-6 pt-3">
 								<StatusButton
@@ -275,9 +279,11 @@ function PasskeyLogin({
 					<span>{passkeyMessage}</span>
 				</span>
 			</StatusButton>
-			<div className="mt-2">
-				<ErrorList errors={[error]} id="passkey-login-button-error" />
-			</div>
+			<ErrorList
+				errors={[error]}
+				id="passkey-login-button-error"
+				collapseWhenEmpty={true}
+			/>
 		</form>
 	)
 }

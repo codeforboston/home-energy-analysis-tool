@@ -77,7 +77,11 @@ export default function Inputs1() {
 	return (
 		<Form id={form.id} method="post" onSubmit={form.onSubmit} action="/inputs1">
 			<HomeInformation fields={fields} />
-			<ErrorList id={form.errorId} errors={form.errors} />
+			<ErrorList
+				id={form.errorId}
+				errors={form.errors}
+				collapseWhenEmpty={true}
+			/>
 		</Form>
 	)
 }

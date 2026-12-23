@@ -338,7 +338,11 @@ export default function OnboardingRoute({
 							))}
 						</select>
 
-						<ErrorList errors={fields.state.errors} id={fields.state.errorId} />
+						<ErrorList
+							errors={fields.state.errors}
+							id={fields.state.errorId}
+							collapseWhenEmpty={true}
+						/>
 					</div>
 					<Field
 						labelProps={{ htmlFor: fields.password.id, children: 'Password' }}
@@ -383,7 +387,11 @@ export default function OnboardingRoute({
 					/>
 
 					<input {...getInputProps(fields.redirectTo, { type: 'hidden' })} />
-					<ErrorList errors={form.errors} id={form.errorId} />
+					<ErrorList
+						errors={form.errors}
+						id={form.errorId}
+						collapseWhenEmpty={true}
+					/>
 
 					<div className="flex items-center justify-between gap-6">
 						<StatusButton

@@ -131,7 +131,11 @@ export default function ChangeEmailIndex({
 						}}
 						errors={fields.email.errors}
 					/>
-					<ErrorList id={form.errorId} errors={form.errors} />
+					<ErrorList
+						id={form.errorId}
+						errors={form.errors}
+						collapseWhenEmpty={true}
+					/>
 					<div>
 						<StatusButton
 							status={isPending ? 'pending' : (form.status ?? 'idle')}

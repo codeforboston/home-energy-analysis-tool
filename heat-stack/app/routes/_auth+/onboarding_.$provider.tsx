@@ -252,7 +252,11 @@ export default function OnboardingProviderRoute({
 						<input type="hidden" name="redirectTo" value={redirectTo} />
 					) : null}
 
-					<ErrorList errors={form.errors} id={form.errorId} />
+					<ErrorList
+						errors={form.errors}
+						id={form.errorId}
+						collapseWhenEmpty={true}
+					/>
 
 					<div className="flex items-center justify-between gap-6">
 						<StatusButton
