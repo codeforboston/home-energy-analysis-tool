@@ -225,7 +225,7 @@ export function WholeHomeUAComparison({
 										y={y}
 										textAnchor="start"
 										fill={COLOR_TREND_LINE}
-										fontSize={12}
+										fontSize={14}
 										className="max-md:hidden"
 									>
 										<tspan x={x + 5}>{trendSlopeText}</tspan>
