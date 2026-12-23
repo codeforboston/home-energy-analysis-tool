@@ -172,7 +172,6 @@ export default function AdminEditUsers() {
 					{filteredUsers.map((u) => {
 						const isEditing = editingId === u.id
 						const suspended = hasSuspendedRole(u)
-						// The red in here (text-red-700) is very similar to the error message red (`text-red-600`). Do we want them to be the same?
 						return (
 							<li
 								data-testid="user-row"

@@ -255,7 +255,11 @@ function UpdateProfile({ loaderData }: { loaderData: Info['loaderData'] }) {
 				/>
 			</div>
 
-			<ErrorList errors={form.errors} id={form.errorId} />
+			<ErrorList
+				errors={form.errors}
+				id={form.errorId}
+				collapseWhenEmpty={true}
+			/>
 
 			<div className="mt-8 flex justify-center">
 				<StatusButton

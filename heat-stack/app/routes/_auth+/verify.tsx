@@ -94,7 +94,11 @@ export default function VerifyRoute({ actionData }: Route.ComponentProps) {
 
 			<div className="mx-auto flex w-72 max-w-full flex-col justify-center gap-1">
 				<div>
-					<ErrorList errors={form.errors} id={form.errorId} />
+					<ErrorList
+						errors={form.errors}
+						id={form.errorId}
+						collapseWhenEmpty={true}
+					/>
 				</div>
 				<div className="flex w-full gap-2">
 					<Form method="POST" {...getFormProps(form)} className="flex-1">

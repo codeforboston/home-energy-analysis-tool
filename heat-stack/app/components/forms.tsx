@@ -16,27 +16,46 @@ import { Textarea } from './ui/textarea.tsx'
 
 export type ListOfErrors = Array<string | null | undefined> | null | undefined
 
+// Reserves a fixed-height error slot by default so stacked fields keep their
+// spacing (the auth and settings forms rely on this). The case form passes
+// collapseWhenEmpty so an empty slot takes no space until there is an error.
+// Always return the outer element. It will need to persist for aria-live, etc.
 export function ErrorList({
 	id,
 	errors,
+	collapseWhenEmpty = false,
 }: {
 	errors?: ListOfErrors
 	id?: string
+	collapseWhenEmpty?: boolean
 }) {
-	const errorsToRender = errors?.filter(Boolean)
-	if (!errorsToRender?.length) return null
+	const errorsToRender = errors?.filter(Boolean) ?? []
+	const hasErrors = errorsToRender.length > 0
+
+	const doCollapse = collapseWhenEmpty && !hasErrors
+	if (doCollapse) return null
+
+	const showSlot = !collapseWhenEmpty || hasErrors
+	const slotIsEmpty = showSlot && !hasErrors
+	const containerClasses = [
+		'text-sm',
+		showSlot && 'mt-2',
+		slotIsEmpty && 'min-h-[1lh]',
+	]
+		.filter(Boolean)
+		.join(' ')
+
 	return (
-		<div className="mt-2">
-			<ul id={id} className="flex flex-col gap-1">
-				{errorsToRender.map((e) => (
-					<li
-						key={e}
-						className="text-sm text-foreground-destructive text-red-600"
-					>
-						{e}
-					</li>
-				))}
-			</ul>
+		<div id={id} className={containerClasses}>
+			{hasErrors && (
+				<ul className="flex flex-col gap-1">
+					{errorsToRender.map((e, i) => (
+						<li key={`${i}-${e}`} className="text-foreground-destructive">
+							{e}
+						</li>
+					))}
+				</ul>
+			)}
 		</div>
 	)
 }
@@ -133,22 +152,6 @@ export function SubsectionTitle(props: SubsectionTitleProps) {
 	)
 }
 
-// Reserves a fixed-height error slot by default so stacked fields keep their
-// spacing (the auth and settings forms rely on this). The case form passes
-// collapseWhenEmpty so an empty slot takes no space until there is an error.
-export function FieldErrors({
-	id,
-	errors,
-	collapseWhenEmpty = false,
-}: {
-	id?: string
-	errors?: ListOfErrors
-	collapseWhenEmpty?: boolean
-}) {
-	if (collapseWhenEmpty && !errors?.filter(Boolean).length) return null
-	return <ErrorList id={id} errors={errors} />
-}
-
 export function Field({
 	labelProps,
 	inputProps,
@@ -188,7 +191,7 @@ export function Field({
 					{description}
 				</div>
 			) : null}
-			<FieldErrors
+			<ErrorList
 				id={errorId}
 				errors={errors}
 				collapseWhenEmpty={collapseEmptyErrors}
@@ -234,7 +237,7 @@ export function OTPField({
 					<InputOTPSlot index={5} />
 				</InputOTPGroup>
 			</InputOTP>
-			<FieldErrors id={errorId} errors={errors} />
+			<ErrorList id={errorId} errors={errors} collapseWhenEmpty={false} />
 		</div>
 	)
 }
@@ -262,7 +265,7 @@ export function TextareaField({
 				aria-describedby={errorId}
 				{...textareaProps}
 			/>
-			<FieldErrors id={errorId} errors={errors} />
+			<ErrorList id={errorId} errors={errors} collapseWhenEmpty={false} />
 		</div>
 	)
 }
@@ -323,9 +326,7 @@ export function CheckboxField({
 					className="self-center text-body-xs text-muted-foreground"
 				/>
 			</div>
-			<div className="px-4 pb-3 pt-1">
-				{errorId ? <ErrorList id={errorId} errors={errors} /> : null}
-			</div>
+			<ErrorList id={errorId} errors={errors} collapseWhenEmpty={true} />
 		</div>
 	)
 }

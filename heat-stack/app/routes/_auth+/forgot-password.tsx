@@ -155,7 +155,11 @@ export default function ForgotPasswordRoute() {
 								errors={fields.usernameOrEmail.errors}
 							/>
 						</div>
-						<ErrorList errors={form.errors} id={form.errorId} />
+						<ErrorList
+							errors={form.errors}
+							id={form.errorId}
+							collapseWhenEmpty={true}
+						/>
 
 						<div className="mt-6">
 							<StatusButton

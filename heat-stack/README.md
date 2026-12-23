@@ -249,6 +249,7 @@ Below is a table summarizing the available scripts in the project:
 | `npm run coverage`         | Runs tests and generates a coverage report.                                      |
 | `npm run test:e2e`         | Runs end-to-end tests interactively.                                             |
 | `npm run test:e2e:run`     | Runs end-to-end tests in CI mode.                                                |
+| `test:e2e:codespaces-ui`   | In codespaces, opens a UI site for running individual playwright tests           |
 | `npm run test:e2e:install` | Installs dependencies for Playwright end-to-end tests.                           |
 | `npm run typecheck`        | Checks TypeScript types.                                                         |
 | `npm run validate`         | Validates the project by running linting, type-checking, and testing.            |

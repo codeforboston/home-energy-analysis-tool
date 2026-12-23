@@ -4,7 +4,7 @@ import { NumericFormat } from 'react-number-format'
 import { Link } from 'react-router'
 import {
 	Field,
-	FieldErrors,
+	ErrorList,
 	LabelWithHelp,
 	SectionTitle,
 	SubsectionTitle,
@@ -181,10 +181,10 @@ export function HomeInformation(props: HomeInformationProps) {
 								}
 								aria-describedby={props.fields.street_address.errorId}
 							/>
-							<FieldErrors
+							<ErrorList
 								id={props.fields.street_address.errorId}
 								errors={props.fields.street_address.errors}
-								collapseWhenEmpty
+								collapseWhenEmpty={true}
 							/>
 						</div>
 					</div>
@@ -204,10 +204,10 @@ export function HomeInformation(props: HomeInformationProps) {
 								}
 								aria-describedby={props.fields.town.errorId}
 							/>
-							<FieldErrors
+							<ErrorList
 								id={props.fields.town.errorId}
 								errors={props.fields.town.errors}
-								collapseWhenEmpty
+								collapseWhenEmpty={true}
 							/>
 						</div>
 					</div>
@@ -221,18 +221,18 @@ export function HomeInformation(props: HomeInformationProps) {
 								onChange={(val) => setUsaStateAbbrev(val)}
 								onBlur={() => validateGeocode()}
 							/>
-							<FieldErrors
+							<ErrorList
 								id={props.fields.state.errorId}
 								errors={props.fields.state.errors}
-								collapseWhenEmpty
+								collapseWhenEmpty={true}
 							/>
 						</div>
 					</div>
 				</div>
-				<FieldErrors
+				<ErrorList
 					id="home-address-geo-error"
 					errors={[geoError]}
-					collapseWhenEmpty
+					collapseWhenEmpty={true}
 				/>
 			</div>
 			<fieldset className="mt-[25px]">
@@ -307,10 +307,10 @@ export function HomeInformation(props: HomeInformationProps) {
 					value={livingAreaNumberHidden}
 				/>
 
-				<FieldErrors
+				<ErrorList
 					id={props.fields.living_area.errorId}
 					errors={props.fields.living_area.errors}
-					collapseWhenEmpty
+					collapseWhenEmpty={true}
 				/>
 
 				<span className="mt-2 text-sm text-slate-500">
