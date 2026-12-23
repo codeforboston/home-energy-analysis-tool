@@ -1,4 +1,9 @@
-import { COLOR_ORANGE, COLOR_BLUE } from '../constants.ts'
+import {
+	COLOR_BLUE,
+	COLOR_ORANGE,
+	COLOR_TREND_LINE,
+	TREND_LINE_STROKE_WIDTH,
+} from '../constants.ts'
 
 export const WholeHomeUAComparisonLegend = () => {
 	const legendItems = [
@@ -9,7 +14,7 @@ export const WholeHomeUAComparisonLegend = () => {
 			isThisHome: true,
 		},
 		{ name: 'Comparison Homes', color: COLOR_BLUE, type: 'circle' },
-		{ name: 'Trend Line', color: '#333', type: 'line' },
+		{ name: 'Trend Line', color: COLOR_TREND_LINE, type: 'line' },
 	]
 
 	return (
@@ -18,8 +23,11 @@ export const WholeHomeUAComparisonLegend = () => {
 				<div key={index} className="mb-2 flex items-center gap-2 last:mb-0">
 					{item.type === 'line' ? (
 						<div
-							className="h-0.5 w-8"
-							style={{ backgroundColor: item.color }}
+							className="w-8"
+							style={{
+								backgroundColor: item.color,
+								height: `${TREND_LINE_STROKE_WIDTH}px`,
+							}}
 						/>
 					) : (
 						<div

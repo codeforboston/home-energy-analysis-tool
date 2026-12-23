@@ -29,15 +29,18 @@ export async function action({ request }: Route.ActionArgs) {
 	const submission = parseWithZod(formData, { schema: Schema })
 
 	if (submission.status !== 'success') {
-		return {
-			submitResult: submission.reply(),
-			parsedAndValidatedFormSchema: undefined,
-			data: undefined,
-			convertedDatesTIWD: undefined,
-			state_id: undefined,
-			county_id: undefined,
-			caseInfo: undefined,
-		}
+		return data(
+			{
+				submitResult: submission.reply(),
+				parsedAndValidatedFormSchema: undefined,
+				data: undefined,
+				convertedDatesTIWD: undefined,
+				state_id: undefined,
+				county_id: undefined,
+				caseInfo: undefined,
+			},
+			{ status: submission.status === 'error' ? 400 : 200 },
+		)
 	}
 
 	try {
