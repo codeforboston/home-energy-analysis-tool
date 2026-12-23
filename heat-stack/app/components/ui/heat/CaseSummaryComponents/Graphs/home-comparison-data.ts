@@ -101,7 +101,7 @@ type TrendLinePoint = { x: number; yLine: number }
 // A tuple (exactly two points) rather than an array, so TypeScript knows
 // both the start and end points exist.
 export const defaultLineData: [TrendLinePoint, TrendLinePoint] = [
-    // { x: 0, yLine: 0 },
+	// { x: 0, yLine: 0 },
 	{ x: 500, yLine: 165 },
 	{ x: 5000, yLine: 1650 },
 ]
