@@ -41,6 +41,7 @@ export function HomeInformation(props: HomeInformationProps) {
 
 	const livingAreaNumberHidden = useMemo(() => {
 		const commaFreeString = livingAreaStringDisplayed.replace(/,/g, '')
+		if (!commaFreeString) return ''
 		const convertedNumber = Number(commaFreeString)
 		return !isNaN(convertedNumber) ? convertedNumber.toString() : ''
 	}, [livingAreaStringDisplayed])
@@ -134,6 +135,10 @@ export function HomeInformation(props: HomeInformationProps) {
 	const handleLivingAreaChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		setLivingAreaStringDisplayed(e.target.value)
 	}
+
+	const livingAreaErrorId = props.fields.living_area.errors?.length
+		? props.fields.living_area.errorId
+		: undefined
 
 	return (
 		<fieldset>
@@ -242,7 +247,9 @@ export function HomeInformation(props: HomeInformationProps) {
 						</LabelWithHelp>
 						<NumericFormat
 							id="living_area"
-							placeholder="Enter a number 0-10000"
+							placeholder="Enter a number 500-10000"
+							aria-invalid={livingAreaErrorId ? true : undefined}
+							aria-describedby={livingAreaErrorId}
 							value={livingAreaStringDisplayed}
 							className="mt-2 flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-base file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid]:border-input-invalid md:text-sm md:file:text-sm"
 							onChange={handleLivingAreaChange}
