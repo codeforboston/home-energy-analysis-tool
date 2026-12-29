@@ -17,6 +17,7 @@ import {
 	SelectContent,
 	SelectItem,
 } from '#/app/components/ui/select.tsx'
+import { HomeSchema } from '#types/index.ts'
 
 type CurrentHeatingSystemProps = { fields: any }
 
@@ -42,10 +43,13 @@ export function CurrentHeatingSystem(props: CurrentHeatingSystemProps) {
 		const value =
 			props.fields.heating_system_efficiency.value ||
 			props.fields.heating_system_efficiency.defaultValue
-		if (value) {
-			setPercentageValueDisplayed(
-				Math.round(parseFloat(value) * 100).toString(),
-			)
+		// Keep an out-of-range edit like 59.9% visible for validation. Rounding
+		// it to 60% here would silently turn it into a valid autosave.
+		const efficiency = HomeSchema.shape.heating_system_efficiency.safeParse(
+			Number(value),
+		)
+		if (efficiency.success) {
+			setPercentageValueDisplayed(Math.round(efficiency.data * 100).toString())
 		}
 	}, [
 		props.fields.heating_system_efficiency.value,
@@ -58,6 +62,11 @@ export function CurrentHeatingSystem(props: CurrentHeatingSystemProps) {
 	}
 
 	const [fuelType, setFuelType] = useState('GAS')
+
+	const efficiencyErrorId = props.fields.heating_system_efficiency.errors
+		?.length
+		? props.fields.heating_system_efficiency.errorId
+		: undefined
 
 	return (
 		<>
@@ -107,6 +116,8 @@ export function CurrentHeatingSystem(props: CurrentHeatingSystemProps) {
 							id="heating_system_efficiency_display"
 							name="heating_system_efficiency_with_percentage_mark"
 							placeholder="Enter a percentage (60-100)"
+							aria-invalid={efficiencyErrorId ? true : undefined}
+							aria-describedby={efficiencyErrorId}
 							type="number"
 							value={percentageValueDisplayed}
 							onChange={handlePercentageChange}

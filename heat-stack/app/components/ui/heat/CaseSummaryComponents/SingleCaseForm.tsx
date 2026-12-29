@@ -120,6 +120,10 @@ export default function SingleCaseForm({
 			const formData = new FormData(formRef.current)
 			const result = parseWithZod(formData, { schema: SaveOnlySchema })
 			if (result.status !== 'success') {
+				// The formatted controls blur, but their submitted values live in
+				// hidden inputs. Ask Conform to report those errors without saving.
+				setShowToast(false)
+				form.validate()
 				lastFocusedValueRef.current = null
 				return
 			}
